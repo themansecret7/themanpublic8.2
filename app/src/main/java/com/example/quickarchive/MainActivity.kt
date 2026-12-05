@@ -70,7 +70,7 @@ fun build(ctx: Context, files: List<Src>, fmt: Fmt, dest: Uri, onProgress: (Floa
         }
         Fmt.SEVENZ -> SevenZOutputFile(tmp).use { s ->
             each { f, ins ->
-                s.putArchiveEntry(SevenZArchiveEntry().apply { name = f.path; hasStream = true; isDirectory = false })
+                s.putArchiveEntry(SevenZArchiveEntry().apply { name = f.path; setHasStream(true); isDirectory = false })
                 val buf = ByteArray(64 * 1024); var n: Int
                 while (ins.read(buf).also { n = it } > 0) s.write(buf, 0, n)
                 s.closeArchiveEntry()
